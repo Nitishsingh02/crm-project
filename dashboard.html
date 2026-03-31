@@ -1,0 +1,23 @@
+<h2>CRM Dashboard</h2>
+
+<a href="/add">Add New</a> |
+<a href="/logout">Logout</a>
+
+<table border="1">
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Action</th>
+</tr>
+
+{% for d in data %}
+<tr>
+<td>{{ d.name }}</td>
+<td>{{ d.email }}</td>
+<td>{{ d.phone }}</td>
+<td><a href="/delete/{{ d.id }}">Delete</a></td>
+</tr>
+{% endfor %}
+
+</table>
