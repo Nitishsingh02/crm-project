@@ -16,13 +16,16 @@ class Customer(db.Model):
 
 USER = {"email": "admin@gmail.com", "password": "1234"}
 
-@app.route("/", methods=["GET","POST","HEAD"])
+@app.route("/", methods=["GET","POST"])
 def login():
-    if request.method == "POST":
-        if request.form["email"] == USER["email"] and request.form["password"] == USER["password"]:
-            session["user"] = request.form["email"]
-            return redirect("/dashboard")
-    return render_template("login.html")
+    try:
+        if request.method == "POST":
+            if request.form["email"] == USER["email"] and request.form["password"] == USER["password"]:
+                session["user"] = request.form["email"]
+                return redirect("/dashboard")
+        return render_template("login.html")
+    except Exception as e:
+        return str(e)
 
 @app.route("/dashboard")
 def dashboard():
